@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Control {{ object.fecha|date:"d/m/Y" }}{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <h1 class="h3 mb-1">{{ object.estanque }}</h1>
+  <p class="text-muted">{{ object.fecha|date:"d/m/Y" }} · {{ object.get_turno_display }} · cargado por {{ object.responsable }}</p>
+
+  {# muestra la falla y la tarea de mantenimiento correspondiente en el tablero #}
+  {% if object.tarea_mantenimiento %}
+  {% with t=object.tarea_mantenimiento %}
+  <div class="alert alert-danger">
+    <strong>Falla detectada.</strong> Tarea de mantenimiento: «{{ t.titulo }}»,
+    a cargo de {{ t.responsable }}, estado {{ t.get_estado_display }}, límite {{ t.fecha_limite|date:"d/m/Y" }}.
+    <a href="{% url 'tablero' %}" class="alert-link">Ver en el tablero</a>
+  </div>
+  {% endwith %}
+  {% endif %}
+
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h6 text-uppercase text-muted">Soporte vital</h2>
+    <ul class="list-unstyled mb-0">
+      <li>{% if object.aireadores_ok %}✅{% else %}❌{% endif %} Aireadores operativos</li>
+      <li>{% if object.bombas_ok %}✅{% else %}❌{% endif %} Bombas funcionando</li>
+      <li>{% if object.flujo_agua_ok %}✅{% else %}❌{% endif %} Flujo de agua correcto</li>
+      <li>{% if object.energia_ok %}✅{% else %}❌{% endif %} Energía eléctrica normal</li>
+      <li>{% if object.alarmas_ok %}✅{% else %}❌{% endif %} Alarmas y contingencias</li>
+    </ul>
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h6 text-uppercase text-muted">Calidad de agua</h2>
+    <dl class="row mb-0">
+      <dt class="col-6">Temperatura</dt><dd class="col-6">{% if object.temperatura is not None %}{{ object.temperatura }} °C{% else %}—{% endif %}</dd>
+      <dt class="col-6">Oxígeno disuelto</dt><dd class="col-6">{% if object.oxigeno_disuelto is not None %}{{ object.oxigeno_disuelto }} mg/L{% else %}—{% endif %}</dd>
+      <dt class="col-6">pH</dt><dd class="col-6">{% if object.ph is not None %}{{ object.ph }}{% else %}—{% endif %}</dd>
+      <dt class="col-6">Conductividad</dt><dd class="col-6">{% if object.conductividad is not None %}{{ object.conductividad }} µS/cm{% else %}—{% endif %}</dd>
+    </dl>
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h6 text-uppercase text-muted">Alimentación y peces</h2>
+    <dl class="row mb-0">
+      <dt class="col-6">Hora de alimentación</dt><dd class="col-6">{{ object.hora_alimentacion|time:"H:i"|default:"—" }}</dd>
+      <dt class="col-6">Alimento</dt><dd class="col-6">{% if object.cantidad_alimento is not None %}{{ object.cantidad_alimento }} kg{% else %}—{% endif %}</dd>
+      <dt class="col-6">Estado general</dt><dd class="col-6">{{ object.get_estado_general_display }}</dd>
+      <dt class="col-6">Mortalidad</dt><dd class="col-6">{{ object.mortalidad }}</dd>
+    </dl>
+    {% if object.novedades %}<hr><p class="mb-0"><strong>Novedades:</strong> {{ object.novedades }}</p>{% endif %}
+  </div></div>
+
+  <a class="btn btn-link px-0" href="{% url 'acuicultura:controles' %}">← Volver a los controles</a>
+</div></div>
+{% endblock %}

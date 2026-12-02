@@ -12,5 +12,6 @@ urlpatterns = [
     # cada app tiene su propio urls.py y acá solo las enchufo
     path("equipamiento/", include("equipamiento.urls")),
     path("tareas/", include("tareas.urls")),
+    path("acuicultura/", include("acuicultura.urls")),
     path("", include("tablero.urls")),
 ]

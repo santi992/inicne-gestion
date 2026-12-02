@@ -23,12 +23,14 @@
         <li class="nav-item"><a class="nav-link" href="{% url 'tablero_en_vivo' %}">En vivo</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'equipamiento:lista' %}">Equipamiento</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'equipamiento:movimientos' %}">Movimientos</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'acuicultura:estanques' %}">Acuicultura</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'acuicultura:controles' %}">Controles</a></li>
         {% if user.is_superuser %}
         <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Administración</a></li>
         {% endif %}
       </ul>
       <span class="navbar-text me-3">{{ user.get_full_name|default:user.username }}</span>
-      {# Cerrar sesión debe ser un POST (con csrf_token), no un simple enlace #}
+      {# cerrar sesión debe ser un POST (con csrf_token), no un simple enlace #}
       <form method="post" action="{% url 'logout' %}" class="d-flex">
         {% csrf_token %}
         <button class="btn btn-outline-light btn-sm" type="submit">Salir</button>
@@ -43,7 +45,7 @@
 </nav>
 
 <main class="container pb-5">
-  {# Mensajes de confirmación o error que dejan las vistas (messages.success, etc.) #}
+  {# mensajes de confirmación o error que dejan las vistas (messages.success, etc.) #}
   {% for mensaje in messages %}
   <div class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags|default:'info' }}{% endif %} alert-dismissible fade show">
     {{ mensaje }}

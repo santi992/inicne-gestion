@@ -1,0 +1,15 @@
+{# Dibuja UN campo con estilo Bootstrap. Se usa con: {% include "..." with campo=form.ph %} #}
+{# Las casillas (checkbox) van con otro diseño que el resto de los campos. #}
+<div class="mb-3">
+  {% if campo.field.widget.input_type == "checkbox" %}
+  <div class="form-check">
+    {{ campo }}
+    <label for="{{ campo.id_for_label }}" class="form-check-label">{{ campo.label }}</label>
+  </div>
+  {% else %}
+  <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}</label>
+  {{ campo }}
+  {% endif %}
+  {% for error in campo.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+  {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+</div>
