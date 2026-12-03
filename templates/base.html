@@ -25,12 +25,16 @@
         <li class="nav-item"><a class="nav-link" href="{% url 'equipamiento:movimientos' %}">Movimientos</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'acuicultura:estanques' %}">Acuicultura</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'acuicultura:controles' %}">Controles</a></li>
+        {# El enlace es solo cosmético: las vistas vuelven a comprobar que sea administrador #}
+        {% if user.is_superuser or user.persona.rol == "ADMIN" %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'usuarios:lista' %}">Usuarios</a></li>
+        {% endif %}
         {% if user.is_superuser %}
         <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Administración</a></li>
         {% endif %}
       </ul>
       <span class="navbar-text me-3">{{ user.get_full_name|default:user.username }}</span>
-      {# cerrar sesión debe ser un POST (con csrf_token), no un simple enlace #}
+      {# Cerrar sesión debe ser un POST (con csrf_token), no un simple enlace #}
       <form method="post" action="{% url 'logout' %}" class="d-flex">
         {% csrf_token %}
         <button class="btn btn-outline-light btn-sm" type="submit">Salir</button>
@@ -45,7 +49,7 @@
 </nav>
 
 <main class="container pb-5">
-  {# mensajes de confirmación o error que dejan las vistas (messages.success, etc.) #}
+  {# Mensajes de confirmación o error que dejan las vistas (messages.success, etc.) #}
   {% for mensaje in messages %}
   <div class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags|default:'info' }}{% endif %} alert-dismissible fade show">
     {{ mensaje }}

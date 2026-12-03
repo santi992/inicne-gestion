@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <h1 class="h3 mb-3">{{ titulo }}</h1>
+  <div class="card"><div class="card-body">
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+      {% include "_campos_formulario.html" %}
+      <button class="btn btn-primary" type="submit">Guardar</button>
+      <a class="btn btn-link" href="{% if object %}{% url 'usuarios:detalle' object.pk %}{% else %}{% url 'usuarios:lista' %}{% endif %}">Cancelar</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

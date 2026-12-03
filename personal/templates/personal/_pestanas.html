@@ -1,0 +1,6 @@
+{# pestañas para pasar de Usuarios a GruposCada #}
+{# cada página dice cuál es la activa con "activa" #}
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link {% if activa == 'usuarios' %}active{% endif %}" href="{% url 'usuarios:lista' %}">Usuarios</a></li>
+  <li class="nav-item"><a class="nav-link {% if activa == 'grupos' %}active{% endif %}" href="{% url 'usuarios:grupos' %}">Grupos</a></li>
+</ul>

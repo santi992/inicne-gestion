@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block titulo %}{{ usuario.get_full_name|default:usuario.username }}{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ usuario.get_full_name|default:usuario.username }}</h1>
+    <p class="text-muted mb-0">
+      {{ usuario.username }}{% if usuario.email %} · {{ usuario.email }}{% endif %}
+      {% if not usuario.is_active %}<span class="badge text-bg-secondary ms-1">Inactivo</span>{% endif %}
+    </p>
+  </div>
+  <div>
+    <a class="btn btn-primary" href="{% url 'usuarios:editar' usuario.pk %}">Editar</a>
+    <a class="btn btn-link" href="{% url 'usuarios:lista' %}">← Usuarios</a>
+  </div>
+</div>
+
+{% if not persona %}
+<div class="alert alert-warning">Este usuario no tiene ficha de persona (área, cargo y rol). Editalo para completarla.</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-md-5">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6 text-uppercase text-muted">Datos</h2>
+      {% if persona %}
+      <dl class="row mb-0">
+        <dt class="col-5">Área</dt><dd class="col-7">{{ persona.get_area_display }}</dd>
+        <dt class="col-5">Cargo</dt><dd class="col-7">{{ persona.get_cargo_display }}</dd>
+        <dt class="col-5">Rol</dt><dd class="col-7">{{ persona.get_rol_display }}</dd>
+        <dt class="col-5">Teléfono</dt><dd class="col-7">{{ persona.telefono|default:"—" }}</dd>
+        <dt class="col-5">Grupos</dt>
+        <dd class="col-7">{% for g in grupos %}<span class="badge text-bg-secondary">{{ g.name }}</span> {% empty %}—{% endfor %}</dd>
+      </dl>
+      {% else %}<p class="text-muted mb-0">Sin datos del instituto.</p>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-md-7">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6 text-uppercase text-muted">Resumen de tareas</h2>
+      <p class="display-6 mb-1">{{ tareas|length }}</p>
+      <p class="mb-0">pendientes
+        {% if n_vencidas %}· <span class="badge" style="background:#c62828;color:#fff">{{ n_vencidas }} vencida{{ n_vencidas|pluralize }}</span>{% endif %}
+        {% if n_por_vencer %}· <span class="badge" style="background:#f9a825;color:#000">{{ n_por_vencer }} por vencer</span>{% endif %}
+      </p>
+    </div></div>
+  </div>
+</div>
+
+<h2 class="h5">Tareas pendientes</h2>
+<div class="table-responsive bg-white border rounded">
+  <table class="table align-middle mb-0">
+    <thead class="table-light"><tr><th>Tarea</th><th>Proyecto</th><th>Área</th><th>Prioridad</th><th>Estado</th><th>Fecha límite</th><th>Alerta</th></tr></thead>
+    <tbody>
+      {% for t in tareas %}
+      <tr>
+        <td>{{ t.titulo }}</td>
+        <td>{{ t.proyecto|default:"—" }}</td>
+        <td>{{ t.get_area_display }}</td>
+        <td>{{ t.get_prioridad_display }}</td>
+        <td>{{ t.get_estado_display }}</td>
+        <td>{{ t.fecha_limite|date:"d/m/Y" }}</td>
+        {# los colores salen del modelo #}
+        <td><span class="badge" style="background:{{ t.colores_alerta.0 }};color:{{ t.colores_alerta.1 }}">{{ t.etiqueta_alerta }}</span></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No tiene tareas pendientes.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

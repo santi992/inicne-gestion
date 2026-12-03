@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Grupos{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Grupos de usuarios</h1>
+  <a class="btn btn-primary" href="{% url 'usuarios:grupo_crear' %}">Nuevo grupo</a>
+</div>
+{% include "personal/_pestanas.html" with activa="grupos" %}
+
+<div class="table-responsive bg-white border rounded">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr><th>Grupo</th><th>Miembros</th><th></th></tr></thead>
+    <tbody>
+      {% for g in grupos %}
+      <tr>
+        <td>{{ g.name }}</td>
+        <td><a href="{% url 'usuarios:lista' %}?grupo={{ g.pk }}">{{ g.n_miembros }} miembro{{ g.n_miembros|pluralize }}</a></td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'usuarios:grupo_editar' g.pk %}">Editar</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="text-center text-muted py-4">Todavía no hay grupos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

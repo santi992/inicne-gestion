@@ -13,5 +13,6 @@ urlpatterns = [
     path("equipamiento/", include("equipamiento.urls")),
     path("tareas/", include("tareas.urls")),
     path("acuicultura/", include("acuicultura.urls")),
+    path("usuarios/", include("personal.urls")),
     path("", include("tablero.urls")),
 ]
